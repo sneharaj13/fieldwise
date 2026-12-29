@@ -1,0 +1,848 @@
+{
+  "generated_at": "2026-12-29T07:41:06.909098+00:00",
+  "source": "merger_signals.xlsx / All Trusts",
+  "max_score": 12,
+  "trust_count": 42,
+  "trusts": [
+    {
+      "trust": "Cobblemarsh Partnership NHS Foundation Trust",
+      "region": "North West",
+      "mergerGroup": "Dunnetshaw Care Alliance",
+      "status": "GROUP LIVE",
+      "urgencyText": "High",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 9,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "YES",
+        "cqc": "YES",
+        "fin": "No",
+        "board": "YES",
+        "icb": "Partial",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Elsperdale Hospitals NHS Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Briskmarsh Group",
+      "status": "MERGER IN PROCESS",
+      "urgencyText": "High",
+      "groupCEO": "",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Named in a board paper only.",
+      "score": 9,
+      "signals": {
+        "sharedCEO": "Partial",
+        "collab": "Partial",
+        "cqc": "Partial",
+        "fin": "Partial",
+        "board": "Partial",
+        "icb": "Partial",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Ospendale Eye Hospital NHS Foundation Trust",
+      "region": "South East",
+      "mergerGroup": "Corvelford Hospitals Group",
+      "status": "WATCH",
+      "urgencyText": "Low",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 9,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "Partial",
+        "cqc": "No",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "YES",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Pellinthorpe and Dunnethaven Hospitals NHS Trust",
+      "region": "North West",
+      "mergerGroup": "Dunnetshaw Care Alliance",
+      "status": "GROUP LIVE",
+      "urgencyText": "High",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Consultation on a single board has started.",
+      "score": 9,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "YES",
+        "cqc": "YES",
+        "fin": "No",
+        "board": "YES",
+        "icb": "Partial",
+        "it": "partial"
+      }
+    },
+    {
+      "trust": "Ulvarbrook Mental Health NHS Foundation Trust",
+      "region": "South East",
+      "mergerGroup": "Corvelford Hospitals Group",
+      "status": "WATCH",
+      "urgencyText": "Low",
+      "groupCEO": "",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 9,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "partial",
+        "cqc": "No",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "YES",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Briskmere and Pellinmere Hospitals NHS Trust",
+      "region": "North East and Yorkshire",
+      "mergerGroup": "Vardenmere Care Alliance",
+      "status": "On hold",
+      "urgencyText": "Low",
+      "groupCEO": "Separate chief executives",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Joint board papers describe one shared IT plan.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "no",
+        "cqc": "YES",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "YES",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "Elsperbrook Community Health Services Foundation Trust",
+      "region": "North West",
+      "mergerGroup": "Kinverhaven Care Alliance",
+      "status": "GROUP LIVE",
+      "urgencyText": "High",
+      "groupCEO": "Separate chief executives",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "",
+        "cqc": "YES",
+        "fin": "partial",
+        "board": "Partial",
+        "icb": "YES",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Fraynequay University Hospitals NHS Foundation Trust",
+      "region": "North West",
+      "mergerGroup": "Kinverhaven Care Alliance",
+      "status": "GROUP LIVE",
+      "urgencyText": "High",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "",
+        "cqc": "yes",
+        "fin": "Partial",
+        "board": "Partial",
+        "icb": "YES",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Orrinquay Hospitals NHS Foundation Trust",
+      "region": "North East and Yorkshire",
+      "mergerGroup": "Vardenmere Care Alliance",
+      "status": "On hold",
+      "urgencyText": "Low",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "No",
+        "cqc": "YES",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "yes",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "Ospenquay Community Health Services NHS Trust",
+      "region": "South West",
+      "mergerGroup": "Briskmarsh Group",
+      "status": "MERGER IN PROCESS",
+      "urgencyText": "High",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "YES",
+        "cqc": "Partial",
+        "fin": "No",
+        "board": "Partial",
+        "icb": "Partial",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Saffermoor Eye Hospital Foundation Trust",
+      "region": "North West",
+      "mergerGroup": "Kinverhaven Care Alliance",
+      "status": "GROUP LIVE",
+      "urgencyText": "High",
+      "groupCEO": "",
+      "mergerDate": "Target 1 October 2027",
+      "latestIntel": "Consultation on a single board has started.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "",
+        "cqc": "yes",
+        "fin": "partial",
+        "board": "Partial",
+        "icb": "YES",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Skelddale Partnership NHS Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Kinverquay Hospitals Group",
+      "status": "GROUP — DE-ESCALATED",
+      "urgencyText": "Low",
+      "groupCEO": "",
+      "mergerDate": "Target 1 October 2027",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "no",
+        "cqc": "YES",
+        "fin": "Partial",
+        "board": "yes",
+        "icb": "Partial",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Tamberhaven Heart and Lung NHS Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Kinverquay Hospitals Group",
+      "status": "GROUP — DE-ESCALATED",
+      "urgencyText": "Low",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Consultation on a single board has started.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "No",
+        "cqc": "YES",
+        "fin": "Partial",
+        "board": "YES",
+        "icb": "Partial",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Thorvmere Hospitals Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Briskmarsh Group",
+      "status": "MERGER IN PROCESS",
+      "urgencyText": "High",
+      "groupCEO": "",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "YES",
+        "cqc": "partial",
+        "fin": "No",
+        "board": "Partial",
+        "icb": "Partial",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Tolvermoor Mental Health NHS Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Briskmarsh Group",
+      "status": "MERGER IN PROCESS",
+      "urgencyText": "High",
+      "groupCEO": "Separate chief executives",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "YES",
+        "cqc": "Partial",
+        "fin": "No",
+        "board": "Partial",
+        "icb": "Partial",
+        "it": "partial"
+      }
+    },
+    {
+      "trust": "Tolvershaw Partnership Foundation Trust",
+      "region": "North East and Yorkshire",
+      "mergerGroup": "Vardenmere Care Alliance",
+      "status": "On hold",
+      "urgencyText": "Low",
+      "groupCEO": "",
+      "mergerDate": "Target 1 October 2027",
+      "latestIntel": "Joint board papers describe one shared IT plan.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "No",
+        "cqc": "YES",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "YES",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "VARDENHAVEN HOSPITALS NHS FOUNDATION TRUST",
+      "region": "North West",
+      "mergerGroup": "Skeldfield Health Partnership",
+      "status": "NEW ENTITY",
+      "urgencyText": "Low",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "Completed 1 October 2026",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "",
+        "collab": "YES",
+        "cqc": "YES",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Vardenfield University Hospitals NHS Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Kinverquay Hospitals Group",
+      "status": "GROUP — DE-ESCALATED",
+      "urgencyText": "Low",
+      "groupCEO": "Separate chief executives",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "No",
+        "cqc": "YES",
+        "fin": "Partial",
+        "board": "YES",
+        "icb": "Partial",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Vexacombe Hospitals NHS Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Kinverquay Hospitals Group",
+      "status": "GROUP — DE-ESCALATED",
+      "urgencyText": "Low",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "No",
+        "cqc": "YES",
+        "fin": "partial",
+        "board": "yes",
+        "icb": "Partial",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Yelvermarsh Community Health Services",
+      "region": "North West",
+      "mergerGroup": "Skeldfield Health Partnership",
+      "status": "NEW ENTITY",
+      "urgencyText": "Low",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "Completed 1 April 2025",
+      "latestIntel": "Joint board papers describe one shared IT plan.",
+      "score": 8,
+      "signals": {
+        "sharedCEO": "",
+        "collab": "YES",
+        "cqc": "YES",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Brackenthorpe Children's Hospital NHS Foundation Trust",
+      "region": "South East",
+      "mergerGroup": "Hobbleshaw Hospitals Group",
+      "status": "GROUP LIVE",
+      "urgencyText": "Medium",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 7,
+      "signals": {
+        "sharedCEO": "Partial",
+        "collab": "",
+        "cqc": "Partial",
+        "fin": "Partial",
+        "board": "YES",
+        "icb": "YES",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "Dravmarsh Hospitals NHS Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Ulvarshaw Group",
+      "status": "DE-ESCALATED",
+      "urgencyText": "Low",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Consultation on a single board has started.",
+      "score": 7,
+      "signals": {
+        "sharedCEO": "No",
+        "collab": "yes",
+        "cqc": "no",
+        "fin": "YES",
+        "board": "No",
+        "icb": "YES",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Grisdendale University Hospitals NHS Foundation Trust",
+      "region": "South East",
+      "mergerGroup": "Hobbleshaw Hospitals Group",
+      "status": "GROUP LIVE",
+      "urgencyText": "Medium",
+      "groupCEO": "Separate chief executives",
+      "mergerDate": "Target 1 October 2027",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 7,
+      "signals": {
+        "sharedCEO": "Partial",
+        "collab": "",
+        "cqc": "Partial",
+        "fin": "Partial",
+        "board": "YES",
+        "icb": "YES",
+        "it": "Partial"
+      }
+    },
+    {
+      "trust": "NETTLEDALE UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+      "region": "South West",
+      "mergerGroup": "Cobblefield Health Partnership",
+      "status": "GROUP LIVE — NEW",
+      "urgencyText": "Medium",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 7,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "No",
+        "cqc": "YES",
+        "fin": "YES",
+        "board": "No",
+        "icb": "Partial",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Quillholt Partnership Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Ulvarshaw Group",
+      "status": "DE-ESCALATED",
+      "urgencyText": "Low",
+      "groupCEO": "",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Joint board papers describe one shared IT plan.",
+      "score": 7,
+      "signals": {
+        "sharedCEO": "No",
+        "collab": "YES",
+        "cqc": "No",
+        "fin": "YES",
+        "board": "No",
+        "icb": "YES",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "RUNDLEQUAY UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+      "region": "South West",
+      "mergerGroup": "Cobblefield Health Partnership",
+      "status": "GROUP LIVE — NEW",
+      "urgencyText": "Medium",
+      "groupCEO": "",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Consultation on a single board has started.",
+      "score": 7,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "No",
+        "cqc": "YES",
+        "fin": "YES",
+        "board": "No",
+        "icb": "Partial",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Safferthorpe and Hobblemere Hospitals NHS Trust",
+      "region": "North East and Yorkshire",
+      "mergerGroup": "Wimberbrook Hospitals Group",
+      "status": "TRANSFER COMPLETE",
+      "urgencyText": "Low",
+      "groupCEO": "",
+      "mergerDate": "Completed 1 April 2026",
+      "latestIntel": "Joint board papers describe one shared IT plan.",
+      "score": 7,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "YES",
+        "cqc": "Partial",
+        "fin": "",
+        "board": "No",
+        "icb": "YES",
+        "it": ""
+      }
+    },
+    {
+      "trust": "Ulvarford Community Health Services NHS Trust",
+      "region": "North East and Yorkshire",
+      "mergerGroup": "Wimberbrook Hospitals Group",
+      "status": "TRANSFER COMPLETE",
+      "urgencyText": "Low",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "Completed 1 October 2025",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 7,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "YES",
+        "cqc": "Partial",
+        "fin": "",
+        "board": "No",
+        "icb": "YES",
+        "it": ""
+      }
+    },
+    {
+      "trust": "Vexafield Partnership NHS Foundation Trust",
+      "region": "London",
+      "mergerGroup": "Zeldale Health Partnership",
+      "status": "COMPLETE",
+      "urgencyText": "Low",
+      "groupCEO": "Separate chief executives",
+      "mergerDate": "Completed 1 October 2026",
+      "latestIntel": "Joint board papers describe one shared IT plan.",
+      "score": 6,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "no",
+        "cqc": "no",
+        "fin": "Partial",
+        "board": "Partial",
+        "icb": "No",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Yelvercombe Community Health Services NHS Trust",
+      "region": "London",
+      "mergerGroup": "Zeldale Health Partnership",
+      "status": "COMPLETE",
+      "urgencyText": "Low",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "Completed 1 October 2024",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 6,
+      "signals": {
+        "sharedCEO": "YES",
+        "collab": "No",
+        "cqc": "No",
+        "fin": "Partial",
+        "board": "Partial",
+        "icb": "No",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Ospencombe and Mallenmarsh University Hospitals NHS Trust",
+      "region": "South East",
+      "mergerGroup": "Hobblewick Care Alliance",
+      "status": "COMPLETE",
+      "urgencyText": "Low",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "Completed 1 October 2026",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 5,
+      "signals": {
+        "sharedCEO": "",
+        "collab": "",
+        "cqc": "YES",
+        "fin": "Partial",
+        "board": "partial",
+        "icb": "YES",
+        "it": "no"
+      }
+    },
+    {
+      "trust": "Ospenfield Hospitals NHS Foundation Trust",
+      "region": "London",
+      "mergerGroup": "Pellinwick Care Alliance",
+      "status": "GROUP — PHASED",
+      "urgencyText": "Medium",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 5,
+      "signals": {
+        "sharedCEO": "No",
+        "collab": "No",
+        "cqc": "No",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "YES",
+        "it": "no"
+      }
+    },
+    {
+      "trust": "Rundlestead Community Health Services NHS Trust",
+      "region": "South East",
+      "mergerGroup": "Hobblewick Care Alliance",
+      "status": "COMPLETE",
+      "urgencyText": "Low",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "Completed 1 April 2024",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 5,
+      "signals": {
+        "sharedCEO": "",
+        "collab": "",
+        "cqc": "YES",
+        "fin": "Partial",
+        "board": "Partial",
+        "icb": "YES",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "THORVHAVEN HOSPITALS NHS FOUNDATION TRUST",
+      "region": "London",
+      "mergerGroup": "Pellinwick Care Alliance",
+      "status": "GROUP — PHASED",
+      "urgencyText": "Medium",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "Target 1 October 2027",
+      "latestIntel": "Consultation on a single board has started.",
+      "score": 5,
+      "signals": {
+        "sharedCEO": "No",
+        "collab": "No",
+        "cqc": "No",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "YES",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "Tolverholt Community Health Services NHS Trust",
+      "region": "London",
+      "mergerGroup": "Pellinwick Care Alliance",
+      "status": "GROUP — PHASED",
+      "urgencyText": "Medium",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 5,
+      "signals": {
+        "sharedCEO": "No",
+        "collab": "no",
+        "cqc": "No",
+        "fin": "YES",
+        "board": "YES",
+        "icb": "YES",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "Grisdenthorpe Partnership NHS Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Briskdale Health Partnership",
+      "status": "PAUSED",
+      "urgencyText": "Low",
+      "groupCEO": "",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Joint board papers describe one shared IT plan.",
+      "score": 4,
+      "signals": {
+        "sharedCEO": "Partial",
+        "collab": "No",
+        "cqc": "Partial",
+        "fin": "no",
+        "board": "",
+        "icb": "No",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Hobblebrook Partnership NHS Foundation Trust",
+      "region": "South East",
+      "mergerGroup": "Yelvermere Hospitals Group",
+      "status": "MERGER IN PROCESS",
+      "urgencyText": "Medium",
+      "groupCEO": "Separate chief executives",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 4,
+      "signals": {
+        "sharedCEO": "No",
+        "collab": "No",
+        "cqc": "",
+        "fin": "Partial",
+        "board": "YES",
+        "icb": "Partial",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "Hobblequay Community Health Services NHS Trust",
+      "region": "South West",
+      "mergerGroup": "Briskdale Health Partnership",
+      "status": "PAUSED",
+      "urgencyText": "Low",
+      "groupCEO": "Joint chief executive in post",
+      "mergerDate": "Target 1 October 2027",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 4,
+      "signals": {
+        "sharedCEO": "Partial",
+        "collab": "no",
+        "cqc": "Partial",
+        "fin": "No",
+        "board": "",
+        "icb": "No",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "MALLENBROOK CHILDREN'S HOSPITAL NHS FOUNDATION TRUST",
+      "region": "South West",
+      "mergerGroup": "Briskdale Health Partnership",
+      "status": "PAUSED",
+      "urgencyText": "Low",
+      "groupCEO": "Separate chief executives",
+      "mergerDate": "No legal merger date set",
+      "latestIntel": "Plans slowed after a leadership change.",
+      "score": 4,
+      "signals": {
+        "sharedCEO": "Partial",
+        "collab": "No",
+        "cqc": "Partial",
+        "fin": "No",
+        "board": "",
+        "icb": "No",
+        "it": "YES"
+      }
+    },
+    {
+      "trust": "Marrowstead and Hobblefield Hospitals NHS Trust",
+      "region": "South East",
+      "mergerGroup": "Yelvermere Hospitals Group",
+      "status": "MERGER IN PROCESS",
+      "urgencyText": "Medium",
+      "groupCEO": "",
+      "mergerDate": "Target 1 October 2027",
+      "latestIntel": "Joint board papers describe one shared IT plan.",
+      "score": 4,
+      "signals": {
+        "sharedCEO": "No",
+        "collab": "No",
+        "cqc": "",
+        "fin": "Partial",
+        "board": "YES",
+        "icb": "Partial",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "Saffergate and Grisdenholt University Hospitals Foundation Trust",
+      "region": "South East",
+      "mergerGroup": "Yelvermere Hospitals Group",
+      "status": "MERGER IN PROCESS",
+      "urgencyText": "Medium",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "Target 1 October 2027",
+      "latestIntel": "Consultation on a single board has started.",
+      "score": 4,
+      "signals": {
+        "sharedCEO": "No",
+        "collab": "No",
+        "cqc": "",
+        "fin": "Partial",
+        "board": "YES",
+        "icb": "Partial",
+        "it": "No"
+      }
+    },
+    {
+      "trust": "Zelhaven Heart and Lung Foundation Trust",
+      "region": "South West",
+      "mergerGroup": "Briskdale Health Partnership",
+      "status": "PAUSED",
+      "urgencyText": "Low",
+      "groupCEO": "Interim joint chief executive",
+      "mergerDate": "Target 1 April 2027",
+      "latestIntel": "Staff sign-in systems still separate.",
+      "score": 4,
+      "signals": {
+        "sharedCEO": "Partial",
+        "collab": "No",
+        "cqc": "Partial",
+        "fin": "No",
+        "board": "",
+        "icb": "No",
+        "it": "YES"
+      }
+    }
+  ]
+}

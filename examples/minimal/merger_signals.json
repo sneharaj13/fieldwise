@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-01T00:00:00+00:00",
+  "source": "Hand-written example",
+  "max_score": 12,
+  "trust_count": 6,
+  "trusts": [
+    { "trust": "Example North Community NHS Trust", "mergerGroup": "Example North Group", "status": "MERGER IN PROCESS", "score": 9,
+      "signals": { "sharedCEO": "YES", "collab": "YES", "cqc": "No", "fin": "Partial", "board": "YES", "icb": "Partial", "it": "No" } },
+    { "trust": "Example North Mental Health Foundation Trust", "mergerGroup": "Example North Group", "status": "MERGER IN PROCESS", "score": 9,
+      "signals": { "sharedCEO": "YES", "collab": "YES", "cqc": "No", "fin": "Partial", "board": "YES", "icb": "Partial", "it": "No" } },
+    { "trust": "Example North Hospitals NHS Foundation Trust", "mergerGroup": "Example North Group", "status": "MERGER IN PROCESS", "score": 9,
+      "signals": { "sharedCEO": "YES", "collab": "YES", "cqc": "No", "fin": "Partial", "board": "YES", "icb": "Partial", "it": "No" } },
+    { "trust": "EXAMPLE MIDLANDS HOSPITALS NHS TRUST", "mergerGroup": "Example Midlands Group", "status": "COMPLETE", "score": 11,
+      "signals": { "sharedCEO": "YES", "collab": "YES", "cqc": "YES", "fin": "No", "board": "YES", "icb": "YES", "it": "YES" } },
+    { "trust": "Example Midlands Community NHS Trust", "mergerGroup": "Example Midlands Group", "status": "COMPLETE", "score": 11,
+      "signals": { "sharedCEO": "YES", "collab": "YES", "cqc": "YES", "fin": "No", "board": "YES", "icb": "YES", "it": "YES" } },
+    { "trust": "Example Midlands Partnership NHS Foundation Trust", "mergerGroup": "Example Midlands Partnership Plan", "status": "PAUSED", "score": 4,
+      "signals": { "sharedCEO": "No", "collab": "Partial", "cqc": "No", "fin": "YES", "board": "No", "icb": "Partial", "it": "No" } }
+  ]
+}

@@ -1,0 +1,12 @@
+ods_code,official_name,trust_type,nhs_region,ceremonial_county,icb_code,icb_name,lat,lng,is_customer,me_status,ad_products,me_products,earliest_expiry,latest_expiry,expired_products,purchase_type,reseller
+EX01,Example North Hospitals NHS Foundation Trust,Acute - Large,North West,Merseyside,ICB01,NHS Safferquay Integrated Care Board,53.46,-2.85,Y,AD + ME,Directory Audit,"Patch Scheduler, Network Watch",2026-09-30,2027-09-30,Patch Scheduler,Direct,
+EX02,Example North Community NHS Trust,Community,North West,Cheshire,ICB01,NHS Safferquay Integrated Care Board,53.28,-2.75,N,Whitespace,,,,,,,
+EX03,Example North Mental Health NHS Foundation Trust,Mental Health and Learning Disability,North West,Cheshire,ICB01,NHS Safferquay Integrated Care Board,53.41,-2.5,Y,AD only,"dira, sssi",,2027-03-31,2027-03-31,,Reseller,Example Reseller Ltd
+EX04,Example Midlands Hospitals NHS Trust,Acute - Medium,Midlands,Staffordshire,ICB02,NHS Quilldale and Fraynecombe Integrated Care Board,52.78,-1.97,Y,ME only,,Service Desk Studio,2028-01-31,2028-01-31,,Direct,
+EX05,Example Midlands Community NHS Trust,Community,Midlands,Staffordshire,ICB02,NHS Quilldale and Fraynecombe Integrated Care Board,52.88,-2.04,N,Whitespace,,,,,,,
+EX06,Example Midlands Partnership NHS Foundation Trust,Mental Health and Learning Disability,Midlands,Staffordshire,ICB02,NHS Quilldale and Fraynecombe Integrated Care Board,52.97,-2.0,Y,AD + ME,Directory Admin,Device Fleet Manager,2027-06-30,2027-12-31,,Direct,
+EX07,Example Shropshire Ambulance Service NHS Trust,Ambulance,Midlands,Shropshire,ICB03,NHS Fraynewick and Thorvbrook Integrated Care Board,52.59,-2.79,Y,ME only,,Device Fleet Manager,2027-02-28,2027-02-28,,Direct,
+EX08,Example Shropshire Hospitals NHS Trust,Acute - Medium,Midlands,Shropshire,ICB03,NHS Fraynewick and Thorvbrook Integrated Care Board,52.58,-3.0,Y,AD only,File Access Audit,,2027-04-30,2027-04-30,,Reseller,Example Reseller Ltd
+EX09,Example Cheshire Hospitals NHS Foundation Trust,Acute - Teaching,Midlands,Cheshire,ICB03,NHS Fraynewick and Thorvbrook Integrated Care Board,52.96,-2.49,Y,AD + ME,Directory Audit,Asset Register,2026-11-30,2028-05-31,,Direct,
+EX10,Example Welsh Border Community NHS Trust,Community,Midlands,Shropshire,ICB03,NHS Fraynewick and Thorvbrook Integrated Care Board,52.7,-2.9,N,Whitespace,,,,,,,
+EX11,Example Former Customer NHS Trust,Acute - Small,North West,Merseyside,ICB01,NHS Safferquay Integrated Care Board,53.5,-2.95,N,Lapsed,,Network Watch,2025-12-31,2025-12-31,,,
