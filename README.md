@@ -27,7 +27,7 @@ Fieldwise is written in React and TypeScript with Leaflet, and builds to a singl
 `npm run check-data` lists any spreadsheet row it had to drop, and why. There are 29 tests, with at least one for each rule.
 
 ```
-git clone https://github.com/SneSaidHey/fieldwise.git
+git clone https://github.com/snesaidhey/fieldwise.git
 cd fieldwise
 npm install
 npm run dev
@@ -37,4 +37,4 @@ To use your own spreadsheets, see [the data format](docs/your-own-data.md). The 
 
 ---
 
-[![By Sneha, with AI](docs/sign.svg)](https://github.com/SneSaidHey)
+[![By Sneha, with AI](docs/sign.svg)](https://github.com/snesaidhey)
