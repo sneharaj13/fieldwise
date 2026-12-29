@@ -1,4 +1,4 @@
-<a href="https://sneharaj13.github.io/fieldwise/"><picture>
+<a href="https://snehow.github.io/fieldwise/"><picture>
 <source media="(prefers-color-scheme: light)" srcset="docs/england-day.svg">
 <img src="docs/england-night.svg" alt="Fieldwise. Which hospital to visit next, and what to say. A map of England with a route past four trusts, each with a sign saying what to do there.">
 </picture></a>
@@ -7,9 +7,9 @@ England has about 200 NHS trusts, the organisations that run its hospitals, and 
 
 The best time to visit is during a merger, when two trusts have to agree on one way for staff to sign in, which is what we sell. But mergers were in one spreadsheet and customers were in another. Fieldwise puts them together and gives every trust one suggestion, with the reason next to it.
 
-**[Open the map](https://sneharaj13.github.io/fieldwise/)**. The trusts, customers and mergers in it are made up.
+**[Open the map](https://snehow.github.io/fieldwise/)**. The trusts, customers and mergers in it are made up.
 
-<a href="https://sneharaj13.github.io/fieldwise/"><picture>
+<a href="https://snehow.github.io/fieldwise/"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo.png">
 <img src="docs/demo.gif" alt="Clicking three trusts on the map. The side panel says what to do at each one.">
 </picture></a>
@@ -27,7 +27,7 @@ Fieldwise is written in React and TypeScript with Leaflet, and builds to a singl
 `npm run check-data` lists any spreadsheet row it had to drop, and why. There are 29 tests, with at least one for each rule.
 
 ```
-git clone https://github.com/sneharaj13/fieldwise.git
+git clone https://github.com/snehow/fieldwise.git
 cd fieldwise
 npm install
 npm run dev
@@ -37,7 +37,7 @@ To use your own spreadsheets, see [the data format](docs/your-own-data.md). The 
 
 <br>
 
-<a href="https://github.com/sneharaj13" title="Or.. Sneh-AI :p"><picture>
+<a href="https://github.com/snehow" title="Or.. Sneh-AI :p"><picture>
 <source media="(prefers-color-scheme: light)" srcset="docs/sign-day.svg">
 <img width="190" src="docs/sign-night.svg" alt="Made by Sneha (and some AI)">
 </picture></a>
