@@ -3,11 +3,11 @@
 <img src="docs/england-night.svg" alt="Fieldwise. Which hospital to visit next, and what to say. A map of England with a route past four trusts, each with a sign saying what to do there.">
 </picture></a>
 
-England has about 200 NHS trusts, the organisations that run its hospitals, and our field team visits them in person. Fieldwise is a map that tells the team where to go next and what to talk about when they get there.
+Fieldwise is a map for sales teams who visit customers in person. It shows who's already a customer, who isn't, and what to do next at each place.
 
-The best time to visit is during a merger, when two trusts have to agree on one way for staff to sign in, which is what we sell. But mergers were in one spreadsheet and customers were in another. Fieldwise puts them together and gives every trust one suggestion, with the reason next to it.
+I built it for a team that sells software to NHS hospitals in the UK. There are about 200 to choose from, and the things that help you choose, like who's a customer and who's about to merge, were spread across spreadsheets. On the map, you click a hospital and get one suggestion, like "first contact", "win back" or "wait", with the reason next to it.
 
-**[Open the map](https://snehow.github.io/fieldwise/)**. The trusts, customers and mergers in it are made up.
+**[Open the map](https://snehow.github.io/fieldwise/)** and click around. The hospitals, customers and mergers in it are made up.
 
 <a href="https://snehow.github.io/fieldwise/"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo.png">
@@ -16,7 +16,7 @@ The best time to visit is during a merger, when two trusts have to agree on one 
 
 ## How it decides
 
-There are [ten rules](docs/rules.md), checked in order, and the first one that fits gives the answer. An expired licence comes first, because there's a date to talk about and someone there who already knows us. Mergers come next. If a merger is on hold, the answer is to wait.
+There are [ten rules](docs/rules.md), checked in order, and the first one that fits gives the answer. An expired licence comes first, because there's a date to talk about and someone there who already knows us. Mergers come next, because the two hospitals have to agree on one way for staff to sign in. If a merger is on hold, the answer is to wait.
 
 The first version only covered mergers, which left most of the map with nothing to say. It still doesn't know about open deals, so check whether a colleague is already in touch.
 
