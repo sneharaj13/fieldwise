@@ -292,3 +292,7 @@ Two small fixes were made along the way: `geocode_postcodes.py` now reads the ap
 - **ICB outlines:** shapes from Office for National Statistics, *Integrated Care Boards (April 2026) Boundaries EN BSC*, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains OS data © Crown copyright and database right. Names and codes in this repository are invented.
 - **UK coastline:** [Natural Earth](https://www.naturalearthdata.com), public domain.
 - **Ceremonial county outlines:** carried over from the original tool; the source was not recorded.
+
+## Licence
+
+The code is released under the [MIT Licence](LICENSE). The boundary data keeps its own licence, listed under data sources above. The sample data is invented and free to use.

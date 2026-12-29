@@ -39,5 +39,6 @@
     "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^2.1.9"
   },
-  "description": "Plan field sales visits on a map: customer coverage, merger signals and a next best action for each account. Set up for the NHS in England, Wales and Scotland."
+  "description": "Plan field sales visits on a map: customer coverage, merger signals and a next best action for each account. Set up for the NHS in England, Wales and Scotland.",
+  "license": "MIT"
 }
