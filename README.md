@@ -35,9 +35,6 @@ npm run dev
 
 To use your own spreadsheets, see [the data format](docs/your-own-data.md). The code is explained in [how it's built](docs/how-its-built.md).
 
-<br>
+---
 
-<a href="https://github.com/snehow" title="Or.. Sneh-AI :p"><picture>
-<source media="(prefers-color-scheme: light)" srcset="docs/sign-day.svg">
-<img width="190" src="docs/sign-night.svg" alt="Made by Sneha (and some AI)">
-</picture></a>
+[![By Sneha, with AI](docs/sign.svg)](https://github.com/snehow)
