@@ -5,14 +5,14 @@ import { normalizeTrustName, urgencyFromStatus } from '../src/lib/merger';
 import { parseSettings } from '../src/data/loadTerritory';
 import { makeTrust } from './helpers';
 
-const HEADER = 'ods_code, Official_Name ,nation,icb_code,icb_name,lat,lng,is_customer,ME_STATUS,ad_products,me_products,expired_products';
+const HEADER = 'ods_code, Official_Name ,nation,icb_code,icb_name,lat,lng,is_customer,COVERAGE_STATUS,identity_products,it_ops_products,expired_products';
 
 describe('trust CSV parsing', () => {
   const csv = '\uFEFF' + [
     HEADER,
-    'A1,Alpha NHS Trust,England,ICB01,NHS X ICB,52.1,-1.2,yes,,"DIRA, Directory Audit, sssi,",-,psch',
+    'A1,Alpha NHS Trust,England,ICB01,NHS X ICB,52.1,-1.2,yes,,"LATCH, Latchkey Sign-in, roll,",-,stitch',
     'A2,"Beta, ""Gamma"" NHS Trust",England,ICB01,NHS X ICB, 52.2 ,-1.3,N,Customer,,,',
-    ',Delta NHS Trust,NHS Wales,,,51.5,-3.2,Y,ad+me,,nww,',
+    ',Delta NHS Trust,NHS Wales,,,51.5,-3.2,Y,identity+it ops,,lamp,',
     'A4,,England,ICB01,,52,-1,N,Whitespace,,,',
     'A5,No Coordinates NHS Trust,England,ICB01,,TBC,,N,Whitespace,,,',
     'A6,No ICB NHS Trust,England,,,52,-1,N,Whitespace,,,',
@@ -28,14 +28,14 @@ describe('trust CSV parsing', () => {
     expect(rows[0]!.isCustomer).toBe(true);
   });
   it('expands abbreviations, de-duplicates, and ignores "-" and stray commas', () => {
-    expect(rows[0]!.adProducts).toEqual(['Directory Audit', 'Self-Service Sign-in']);
-    expect(rows[0]!.meProducts).toEqual([]);
-    expect(rows[0]!.expiredProducts).toEqual(['Patch Scheduler']);
+    expect(rows[0]!.identityProducts).toEqual(['Latchkey Sign-in', 'Rollcall Access Reviews']);
+    expect(rows[0]!.itOpsProducts).toEqual([]);
+    expect(rows[0]!.expiredProducts).toEqual(['Stitchwork Updates']);
   });
   it('works out the coverage status from products when it is blank or not a known value', () => {
-    expect(rows[0]!.meStatus).toBe('AD only');
-    expect(rows[2]!.meStatus).toBe('ME only');
-    expect(rows[1]!.meStatus).toBe('Non-trust customer');
+    expect(rows[0]!.coverageStatus).toBe('Identity only');
+    expect(rows[2]!.coverageStatus).toBe('IT ops only');
+    expect(rows[1]!.coverageStatus).toBe('Non-trust customer');
   });
   it('accepts "NHS Wales" as a nation and makes up a code when ods_code is blank', () => {
     expect(rows[2]!.nation).toBe('Wales');

@@ -1,9 +1,9 @@
 import {
-  expandAdGroupProducts,
-  expandMeGroupProducts,
+  expandIdentityProducts,
+  expandItOpsProducts,
   expandProductAbbreviations,
 } from '../lib/productAbbreviations';
-import { parseIsCustomer, resolveMeStatus } from '../lib/meStatus';
+import { parseIsCustomer, resolveCoverageStatus } from '../lib/coverageStatus';
 import { parseNation, type Nation } from '../lib/nation';
 import { normHeaderCell, parseCsvToRows } from './csvParse';
 import type { TrustRecord } from '../types/territory';
@@ -58,12 +58,12 @@ export function parseTrustAppCsv(
   const iLng = col('lng');
   const iPrecision = col('coord_precision');
   const iCustomer = col('is_customer');
-  const iStatus = col('me_status');
-  const iAdCount = col('ad_product_count');
-  const iMeCount = col('me_product_count');
+  const iStatus = col('coverage_status');
+  const iIdentityCount = col('identity_product_count');
+  const iItOpsCount = col('it_ops_product_count');
   const iTotal = col('total_products');
-  const iAd = col('ad_products');
-  const iMe = col('me_products');
+  const iIdentity = col('identity_products');
+  const iItOps = col('it_ops_products');
   const iEarliest = col('earliest_expiry');
   const iLatest = col('latest_expiry');
   const iResellers = col('resellers');
@@ -100,19 +100,19 @@ export function parseTrustAppCsv(
     const lng = Number.parseFloat(cells[iLng] ?? '');
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
 
-    const adRaw = iAd >= 0 ? (cells[iAd] ?? '') : '';
-    const meRaw = iMe >= 0 ? (cells[iMe] ?? '') : '';
-    const adProducts = expandAdGroupProducts(adRaw);
-    const meProducts = expandMeGroupProducts(meRaw);
+    const identityRaw = iIdentity >= 0 ? (cells[iIdentity] ?? '') : '';
+    const itOpsRaw = iItOps >= 0 ? (cells[iItOps] ?? '') : '';
+    const identityProducts = expandIdentityProducts(identityRaw);
+    const itOpsProducts = expandItOpsProducts(itOpsRaw);
     const orgType = iOrgType >= 0 ? (cells[iOrgType] ?? '').trim() : '';
     const mappingNote = iMappingNote >= 0 ? (cells[iMappingNote] ?? '').trim() : '';
     const isCustomerFlag =
       iCustomer >= 0 ? parseIsCustomer(cells[iCustomer] ?? '') : false;
     const trustTypeRaw = iType >= 0 ? (cells[iType] ?? '').trim() : '';
-    const adProductCount =
-      iAdCount >= 0 ? Number.parseInt(cells[iAdCount] ?? '0', 10) || 0 : 0;
-    const meProductCount =
-      iMeCount >= 0 ? Number.parseInt(cells[iMeCount] ?? '0', 10) || 0 : 0;
+    const identityProductCount =
+      iIdentityCount >= 0 ? Number.parseInt(cells[iIdentityCount] ?? '0', 10) || 0 : 0;
+    const itOpsProductCount =
+      iItOpsCount >= 0 ? Number.parseInt(cells[iItOpsCount] ?? '0', 10) || 0 : 0;
 
     const icbCode = iIcbCode >= 0 ? (cells[iIcbCode] ?? '').trim() : '';
     const icbName = iIcbName >= 0 ? (cells[iIcbName] ?? '').trim() : '';
@@ -140,20 +140,20 @@ export function parseTrustAppCsv(
       postcode: iPostcode >= 0 ? (cells[iPostcode] ?? '').trim() : '',
       coordPrecision: iPrecision >= 0 ? (cells[iPrecision] ?? '').trim() : '',
       isCustomer: isCustomerFlag,
-      meStatus: resolveMeStatus(
+      coverageStatus: resolveCoverageStatus(
         iStatus >= 0 ? (cells[iStatus] ?? '') : '',
         isCustomerFlag,
-        adProductCount,
-        meProductCount,
-        adProducts,
-        meProducts,
+        identityProductCount,
+        itOpsProductCount,
+        identityProducts,
+        itOpsProducts,
       ),
-      adProductCount,
-      meProductCount,
+      identityProductCount,
+      itOpsProductCount,
       totalProducts:
         iTotal >= 0 ? Number.parseInt(cells[iTotal] ?? '0', 10) || 0 : 0,
-      adProducts,
-      meProducts,
+      identityProducts,
+      itOpsProducts,
       earliestExpiry: iEarliest >= 0 ? (cells[iEarliest] ?? '').trim() : '',
       latestExpiry: iLatest >= 0 ? (cells[iLatest] ?? '').trim() : '',
       resellers: iResellers >= 0 ? (cells[iResellers] ?? '').trim() : '',

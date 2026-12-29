@@ -25,7 +25,7 @@ export function makeTrust(overrides: Partial<TrustRecord> = {}): TrustRecord {
     id: 'T1', odsCode: 'T1', trustName: 'Test Hospitals NHS Trust', trustType: 'Acute - Medium',
     nation: 'England', region: 'Midlands', county: 'Staffordshire', icbCode: 'ICB01', icbName: 'NHS Test ICB',
     partnerIcbs: [], partnerIcbCount: 0, postcode: '', coordPrecision: '', isCustomer: false,
-    meStatus: 'Whitespace', adProductCount: 0, meProductCount: 0, totalProducts: 0, adProducts: [], meProducts: [],
+    coverageStatus: 'Whitespace', identityProductCount: 0, itOpsProductCount: 0, totalProducts: 0, identityProducts: [], itOpsProducts: [],
     earliestExpiry: '', latestExpiry: '', resellers: '', purchaseType: '', expiredProducts: [], expiredProductDates: '',
     changeLog: '', channelType: '', distributor: '', reseller: '', kam: '', orgType: '', mappingNote: '', lat: 52.5, lng: -2,
     ...overrides,

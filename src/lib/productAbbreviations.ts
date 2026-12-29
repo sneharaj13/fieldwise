@@ -3,38 +3,28 @@
  * product columns are looked up here (case-insensitive); anything not listed
  * is shown exactly as written. Replace these with your own products.
  *
- * Family 1 ("AD" in the data, shown as "Identity"): identity products.
+ * Family 1: identity products.
  */
-export const AD_GROUP_ABBREVIATIONS: Record<string, string> = {
-  dira: 'Directory Audit',
-  dirm: 'Directory Admin',
-  sssi: 'Self-Service Sign-in',
-  dirb: 'Directory Backup',
-  faa: 'File Access Audit',
-  slm: 'Security Log Monitor',
-  'slm msp': 'Security Log Monitor MSP edition',
-  idb: 'Identity Bundle',
+export const IDENTITY_ABBREVIATIONS: Record<string, string> = {
+  latch: 'Latchkey Sign-in',
+  roll: 'Rollcall Access Reviews',
+  porch: 'Porchlight Admin',
 };
 
-/** Family 2 ("ME" in the data, shown as "IT operations"): IT operations products. */
-export const ME_GROUP_ABBREVIATIONS: Record<string, string> = {
-  dfm: 'Device Fleet Manager',
-  'dfm cloud': 'Device Fleet Manager Cloud',
-  psch: 'Patch Scheduler',
-  nww: 'Network Watch',
-  sds: 'Service Desk Studio',
-  ahm: 'App Health Monitor',
-  mfm: 'Mobile Fleet Manager',
-  pav: 'Privileged Access Vault',
-  areg: 'Asset Register',
+/** Family 2: IT operations products. */
+export const IT_OPS_ABBREVIATIONS: Record<string, string> = {
+  shed: 'Toolshed Devices',
+  lamp: 'Lamplight Monitoring',
+  switch: 'Switchroom Helpdesk',
+  stitch: 'Stitchwork Updates',
 };
 
 function sortedKeys(map: Record<string, string>): string[] {
   return Object.keys(map).sort((a, b) => b.length - a.length);
 }
 
-const AD_KEYS = sortedKeys(AD_GROUP_ABBREVIATIONS);
-const ME_KEYS = sortedKeys(ME_GROUP_ABBREVIATIONS);
+const IDENTITY_KEYS = sortedKeys(IDENTITY_ABBREVIATIONS);
+const IT_OPS_KEYS = sortedKeys(IT_OPS_ABBREVIATIONS);
 
 function expandToken(token: string, map: Record<string, string>, keys: string[]): string {
   const t = token.trim().toLowerCase();
@@ -55,13 +45,13 @@ function parseProductField(raw: string): string[] {
     const token = part.trim();
     if (!token || token === '-') continue;
     const lower = token.toLowerCase();
-    const fromAd = expandToken(token, AD_GROUP_ABBREVIATIONS, AD_KEYS);
-    const fromMe = expandToken(token, ME_GROUP_ABBREVIATIONS, ME_KEYS);
+    const fromIdentity = expandToken(token, IDENTITY_ABBREVIATIONS, IDENTITY_KEYS);
+    const fromItOps = expandToken(token, IT_OPS_ABBREVIATIONS, IT_OPS_KEYS);
     const expanded =
-      (AD_GROUP_ABBREVIATIONS[lower] ??
-        ME_GROUP_ABBREVIATIONS[lower] ??
-        fromAd) ||
-      fromMe;
+      (IDENTITY_ABBREVIATIONS[lower] ??
+        IT_OPS_ABBREVIATIONS[lower] ??
+        fromIdentity) ||
+      fromItOps;
     if (expanded && !seen.has(expanded.toLowerCase())) {
       seen.add(expanded.toLowerCase());
       out.push(expanded);
@@ -70,7 +60,7 @@ function parseProductField(raw: string): string[] {
   return out;
 }
 
-export function expandAdGroupProducts(raw: string): string[] {
+export function expandIdentityProducts(raw: string): string[] {
   const trimmed = raw.trim();
   if (!trimmed || trimmed === '-') return [];
   const seen = new Set<string>();
@@ -80,7 +70,7 @@ export function expandAdGroupProducts(raw: string): string[] {
     if (!token || token === '-') continue;
     const lower = token.toLowerCase();
     const expanded =
-      AD_GROUP_ABBREVIATIONS[lower] ?? expandToken(token, AD_GROUP_ABBREVIATIONS, AD_KEYS);
+      IDENTITY_ABBREVIATIONS[lower] ?? expandToken(token, IDENTITY_ABBREVIATIONS, IDENTITY_KEYS);
     if (expanded && !seen.has(expanded.toLowerCase())) {
       seen.add(expanded.toLowerCase());
       out.push(expanded);
@@ -89,7 +79,7 @@ export function expandAdGroupProducts(raw: string): string[] {
   return out;
 }
 
-export function expandMeGroupProducts(raw: string): string[] {
+export function expandItOpsProducts(raw: string): string[] {
   const trimmed = raw.trim();
   if (!trimmed || trimmed === '-') return [];
   const seen = new Set<string>();
@@ -99,7 +89,7 @@ export function expandMeGroupProducts(raw: string): string[] {
     if (!token || token === '-') continue;
     const lower = token.toLowerCase();
     const expanded =
-      ME_GROUP_ABBREVIATIONS[lower] ?? expandToken(token, ME_GROUP_ABBREVIATIONS, ME_KEYS);
+      IT_OPS_ABBREVIATIONS[lower] ?? expandToken(token, IT_OPS_ABBREVIATIONS, IT_OPS_KEYS);
     if (expanded && !seen.has(expanded.toLowerCase())) {
       seen.add(expanded.toLowerCase());
       out.push(expanded);

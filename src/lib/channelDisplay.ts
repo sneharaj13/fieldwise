@@ -12,7 +12,7 @@ export interface CommercialRow {
  * with a value are returned.
  */
 export function commercialRows(t: TrustRecord): CommercialRow[] {
-  if (!isCustomer(t.meStatus)) return [];
+  if (!isCustomer(t.coverageStatus)) return [];
 
   const rows: CommercialRow[] = [];
   const channel = t.channelType.trim();

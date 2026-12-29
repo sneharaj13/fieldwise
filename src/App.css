@@ -947,6 +947,11 @@
   font-size: 0.9rem;
 }
 
+/* Keep the zoom buttons clear of the Coverage / Merger intel switch. */
+.leaflet-uk .leaflet-top.leaflet-left {
+  top: 44px;
+}
+
 .leaflet-uk .leaflet-tooltip {
   padding: 0.55rem 0.7rem;
   border-radius: var(--radius-sm);
@@ -961,6 +966,8 @@
   font-size: 12px;
   line-height: 1.4;
   max-width: 260px;
+  width: max-content;
+  white-space: normal;
 }
 
 .map-tooltip strong {
@@ -2232,11 +2239,11 @@
   border-top: 3px solid #5eead4;
 }
 
-.stat-card--adOnly {
+.stat-card--identityOnly {
   border-top: 3px solid #6ee7b7;
 }
 
-.stat-card--meOnlyNonAd {
+.stat-card--itOpsOnly {
   border-top: 3px solid #93c5fd;
 }
 
@@ -2603,13 +2610,13 @@
   white-space: nowrap;
 }
 
-.trust-row-coverage.ad {
+.trust-row-coverage.identity {
   background: #d1fae5;
   color: #065f46;
   border-color: #6ee7b7;
 }
 
-.trust-row-coverage.me {
+.trust-row-coverage.it-ops {
   background: #dbeafe;
   color: #1e40af;
   border-color: #93c5fd;
@@ -2688,24 +2695,24 @@
   border: 1px solid var(--border);
 }
 
-.coverage-chip.ad.on {
+.coverage-chip.identity.on {
   background: #d1fae5;
   color: #065f46;
   border-color: #6ee7b7;
 }
 
-.coverage-chip.ad.off {
+.coverage-chip.identity.off {
   background: #f8fafc;
   color: #64748b;
 }
 
-.coverage-chip.me.on {
+.coverage-chip.it-ops.on {
   background: #dbeafe;
   color: #1e40af;
   border-color: #93c5fd;
 }
 
-.coverage-chip.me.off {
+.coverage-chip.it-ops.off {
   background: #f8fafc;
   color: #64748b;
 }

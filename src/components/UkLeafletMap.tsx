@@ -26,7 +26,7 @@ import {
   COVERAGE_STATUS_LABEL,
   coverageStatusLabel,
   isCustomer,
-  meStatusColor,
+  coverageStatusColor,
   penetrationFillColor,
 } from '../lib/coverage';
 import {
@@ -256,7 +256,7 @@ function TrustMarkersLayer({
         const active = rawMerger != null && isMergerUrgencyActive(rawMerger.urgency);
         const merger = active ? rawMerger : null;
         const inMerger = active;
-        const isCust = isCustomer(t.meStatus);
+        const isCust = isCustomer(t.coverageStatus);
         // Group emphasis: when a group is focused/hovered, spotlight it and fade the rest.
         const spotlight = mergerMode && emphasisGroup != null && merger?.group === emphasisGroup;
         const shadowed = mergerMode && emphasisGroup != null && !spotlight;
@@ -265,8 +265,8 @@ function TrustMarkersLayer({
           ? merger
             ? urgencyColor(merger.urgency)
             : MERGER_NEUTRAL_COLOR
-          : meStatusColor(t.meStatus);
-        const lapsed = !mergerMode && t.meStatus === 'Lapsed';
+          : coverageStatusColor(t.coverageStatus);
+        const lapsed = !mergerMode && t.coverageStatus === 'Lapsed';
         const baseRadius = mergerMode
           ? inMerger
             ? spotlight
@@ -340,6 +340,7 @@ function TrustMarkersLayer({
             }}
           >
             <Tooltip
+              pane="tooltipPane"
               direction="top"
               offset={[0, -8]}
               opacity={1}
@@ -374,12 +375,12 @@ function TrustMarkersLayer({
                 ) : (
                   <>
                     <div className="map-tooltip-coverage">
-                      <span>{coverageStatusLabel(t.meStatus)}</span>
+                      <span>{coverageStatusLabel(t.coverageStatus)}</span>
                     </div>
                     {t.isCustomer && (
                       <div className="map-tooltip-products">
-                        Identity: {t.adProductCount} · IT operations:{' '}
-                        {t.meProductCount}
+                        Identity: {t.identityProductCount} · IT operations:{' '}
+                        {t.itOpsProductCount}
                       </div>
                     )}
                     {approx && (
@@ -422,7 +423,7 @@ function NonTrustMarkersLayer({
           (selection?.kind === 'non_trust_group' &&
             selection.icbCode === group.icbCode) ||
           (selection?.kind === 'trust' && memberIds.includes(selection.id));
-        const fill = meStatusColor('Non-trust customer');
+        const fill = coverageStatusColor('Non-trust customer');
         const baseRadius = 9;
         const radius = Math.max(2.5, Math.round((sel ? baseRadius + 2 : baseRadius) * zScale));
         const stroke = sel
@@ -453,6 +454,7 @@ function NonTrustMarkersLayer({
             }}
           >
             <Tooltip
+              pane="tooltipPane"
               direction="top"
               offset={[0, -8]}
               opacity={1}
@@ -635,16 +637,16 @@ const UK_LAND_STYLE: L.PathOptions = {
 
 const LEGEND_SWATCHES: { label: string; color: string; hollow?: boolean }[] = (
   [
-    'AD + ME',
-    'AD only',
-    'ME only',
+    'Both',
+    'Identity only',
+    'IT ops only',
     'Non-trust customer',
     'Whitespace',
     'Lapsed',
   ] as const
 ).map((status) => ({
   label: COVERAGE_STATUS_LABEL[status],
-  color: meStatusColor(status),
+  color: coverageStatusColor(status),
   hollow: status === 'Lapsed',
 }));
 

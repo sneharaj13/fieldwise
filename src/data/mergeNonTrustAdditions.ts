@@ -83,7 +83,7 @@ function normalizeNonTrustRow(
     icbCode,
     mappingNote: enrichMappingNote(row),
     isCustomer: true,
-    meStatus: row.meStatus === 'Whitespace' ? 'Non-trust customer' : row.meStatus,
+    coverageStatus: row.coverageStatus === 'Whitespace' ? 'Non-trust customer' : row.coverageStatus,
   };
 }
 

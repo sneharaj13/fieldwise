@@ -23,7 +23,7 @@ function trustPoolForNation(trusts: TrustRecord[], nation: Nation): TrustRecord[
 }
 
 function countNotCustomers(records: TrustRecord[]): number {
-  return records.filter((t) => !isCustomer(t.meStatus)).length;
+  return records.filter((t) => !isCustomer(t.coverageStatus)).length;
 }
 
 export function computeNationOverview(

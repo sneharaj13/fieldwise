@@ -22,7 +22,7 @@ import {
   hasExpiredProducts,
   isCustomer,
   isNonTrustOrg,
-  meStatusColor,
+  coverageStatusColor,
 } from '../lib/coverage';
 import {
   formatCoverageLabel,
@@ -79,7 +79,7 @@ function CompactTrustStats({
     { label: rollupTotalLabel(nation), value: rollup.totalTrusts },
     { label: ROLLUP_STAT_LABEL.allCustomers, value: rollup.allCustomers },
     { label: ROLLUP_STAT_LABEL.adAndMe, value: rollup.adAndMe },
-    { label: ROLLUP_STAT_LABEL.meOnlyNonAd, value: rollup.meOnlyNonAd },
+    { label: ROLLUP_STAT_LABEL.itOpsOnly, value: rollup.itOpsOnly },
     {
       label:
         nation && nation !== 'England'
@@ -173,14 +173,14 @@ function TrustList({
             <span
               className="entity-row-badge"
               style={{
-                color: meStatusColor(t.meStatus),
-                borderColor: meStatusColor(t.meStatus),
+                color: coverageStatusColor(t.coverageStatus),
+                borderColor: coverageStatusColor(t.coverageStatus),
               }}
             >
               {shortenCoverageLabel(
-                t.meStatus === 'Whitespace' && t.nation !== 'England'
+                t.coverageStatus === 'Whitespace' && t.nation !== 'England'
                   ? 'Prospect'
-                  : t.meStatus,
+                  : t.coverageStatus,
               )}
             </span>
           </button>
@@ -226,11 +226,11 @@ function NonTrustGroupPanel({
               <span
                 className="entity-row-badge"
                 style={{
-                  color: meStatusColor(m.meStatus),
-                  borderColor: meStatusColor(m.meStatus),
+                  color: coverageStatusColor(m.coverageStatus),
+                  borderColor: coverageStatusColor(m.coverageStatus),
                 }}
               >
-                {shortenCoverageLabel(m.meStatus)}
+                {shortenCoverageLabel(m.coverageStatus)}
               </span>
             </button>
           </li>
@@ -255,11 +255,11 @@ function EntityDetail({
   const commercial = commercialRows(trust);
   const showExpired = hasExpiredProducts(trust);
   const hasProducts =
-    (isCustomer(trust.meStatus) || trust.meStatus === 'Lapsed') &&
-    trust.meStatus !== 'Non-trust customer' &&
-    (trust.adProducts.length > 0 || trust.meProducts.length > 0);
+    (isCustomer(trust.coverageStatus) || trust.coverageStatus === 'Lapsed') &&
+    trust.coverageStatus !== 'Non-trust customer' &&
+    (trust.identityProducts.length > 0 || trust.itOpsProducts.length > 0);
   const showSubscription =
-    isCustomer(trust.meStatus) &&
+    isCustomer(trust.coverageStatus) &&
     (hasProducts ||
       trust.earliestExpiry.trim() ||
       trust.latestExpiry.trim() ||
@@ -281,9 +281,9 @@ function EntityDetail({
         )}
         <span
           className="detail-chip detail-chip--coverage"
-          style={{ color: meStatusColor(trust.meStatus) }}
+          style={{ color: coverageStatusColor(trust.coverageStatus) }}
         >
-          {formatCoverageLabel(trust.meStatus, trust.nation)}
+          {formatCoverageLabel(trust.coverageStatus, trust.nation)}
         </span>
         {showExpired && (
           <span className="detail-chip detail-chip--expired">Expired products</span>
@@ -332,16 +332,16 @@ function EntityDetail({
         <details className="entity-detail-more">
           <summary>Products &amp; subscription</summary>
           <div className="entity-detail-more-body">
-            {trust.adProducts.length > 0 && (
+            {trust.identityProducts.length > 0 && (
               <p className="entity-detail-products">
                 <span className="meta-label">Identity</span>
-                {trust.adProducts.join(', ')}
+                {trust.identityProducts.join(', ')}
               </p>
             )}
-            {trust.meProducts.length > 0 && (
+            {trust.itOpsProducts.length > 0 && (
               <p className="entity-detail-products">
                 <span className="meta-label">IT operations</span>
-                {trust.meProducts.join(', ')}
+                {trust.itOpsProducts.join(', ')}
               </p>
             )}
             <p className="entity-detail-line">
@@ -349,7 +349,7 @@ function EntityDetail({
               {formatRenewal(
                 trust.earliestExpiry,
                 trust.latestExpiry,
-                trust.adProducts.length + trust.meProducts.length,
+                trust.identityProducts.length + trust.itOpsProducts.length,
               )}
               {(() => {
                 const u = renewalUrgency(

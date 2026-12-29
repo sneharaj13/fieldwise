@@ -9,7 +9,7 @@ import {
   urgencyLabel,
   urgencyMeaning,
 } from '../lib/merger';
-import { coverageStatusLabel, isCustomer, meStatusColor } from '../lib/coverage';
+import { coverageStatusLabel, isCustomer, coverageStatusColor } from '../lib/coverage';
 import { mergerStageKey, suggest, suggestionTone } from '../lib/suggest';
 
 interface MergerWorklistProps {
@@ -122,7 +122,7 @@ export function MergerWorklist({
             const trust = trustById.get(m.id);
             return { ...m, trust, suggestion: trust ? suggest(trust, stageKey) : null };
           });
-          const customers = members.filter((m) => m.trust && isCustomer(m.trust.meStatus)).length;
+          const customers = members.filter((m) => m.trust && isCustomer(m.trust.coverageStatus)).length;
 
           return (
             <li key={g.name} className={`merger-card${focused ? ' is-focused' : ''}`}>
@@ -178,7 +178,7 @@ export function MergerWorklist({
 
                   <ul className="merger-members">
                     {members.map((m) => {
-                      const status = m.trust?.meStatus;
+                      const status = m.trust?.coverageStatus;
                       return (
                         <li key={m.id}>
                           <button
@@ -194,7 +194,7 @@ export function MergerWorklist({
                             <span
                               className="merger-member-dot"
                               style={{
-                                backgroundColor: status ? meStatusColor(status) : '#cbd5e1',
+                                backgroundColor: status ? coverageStatusColor(status) : '#cbd5e1',
                               }}
                               aria-hidden
                             />

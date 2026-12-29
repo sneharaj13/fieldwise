@@ -14,7 +14,8 @@
 //
 // Optional: AVOID_POINTS=points.csv (columns lat,lng) moves any invented pin
 // that lands within 3 km of one of those points. The shipped sample was made
-// with a private list of real sites, so regenerating without it moves a few pins.
+// with the real hospital locations, so that no invented pin sits on a real
+// hospital. Regenerating without that list moves a few pins.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -197,11 +198,8 @@ const icbs = icbGeo.features.map((f, i) => {
 });
 
 // ---------- products (invented) ----------
-const ID_PRODUCTS = { dira: 'Directory Audit', dirm: 'Directory Admin', sssi: 'Self-Service Sign-in', dirb: 'Directory Backup',
-  faa: 'File Access Audit', slm: 'Security Log Monitor', 'slm msp': 'Security Log Monitor MSP edition', idb: 'Identity Bundle' };
-const OPS_PRODUCTS = { dfm: 'Device Fleet Manager', 'dfm cloud': 'Device Fleet Manager Cloud', psch: 'Patch Scheduler',
-  nww: 'Network Watch', sds: 'Service Desk Studio', ahm: 'App Health Monitor', mfm: 'Mobile Fleet Manager',
-  pav: 'Privileged Access Vault', areg: 'Asset Register' };
+const ID_PRODUCTS = { latch: 'Latchkey Sign-in', roll: 'Rollcall Access Reviews', porch: 'Porchlight Admin' };
+const OPS_PRODUCTS = { shed: 'Toolshed Devices', lamp: 'Lamplight Monitoring', switch: 'Switchroom Helpdesk', stitch: 'Stitchwork Updates' };
 
 /** Write a product list the way people type it: abbreviations, odd case, repeats, stray commas. */
 function messyProducts(map, keys) {
@@ -226,38 +224,38 @@ const iso = (d) => d.toISOString().slice(0, 10);
 const addDays = (d, n) => new Date(d.getTime() + n * 86400000);
 
 const COLUMNS = ['ods_code', 'official_name', 'trust_type', 'nation', 'nhs_region', 'ceremonial_county', 'icb_code', 'icb_name',
-  'partner_icbs', 'partner_icb_count', 'hq_postcode', 'lat', 'lng', 'coord_precision', 'is_customer', 'me_status',
-  'ad_product_count', 'me_product_count', 'total_products', 'ad_products', 'me_products', 'earliest_expiry', 'latest_expiry',
+  'partner_icbs', 'partner_icb_count', 'hq_postcode', 'lat', 'lng', 'coord_precision', 'is_customer', 'coverage_status',
+  'identity_product_count', 'it_ops_product_count', 'total_products', 'identity_products', 'it_ops_products', 'earliest_expiry', 'latest_expiry',
   'resellers', 'purchase_type', 'org_type', 'mapping_note', 'expired_products', 'expired_product_dates', 'change_log',
   'channel_type', 'distributor', 'reseller', 'kam'];
 
 /** Fill the commercial columns of a row from its coverage status. */
 function fillCommercial(row, status, { expired = false } = {}) {
   const customer = status !== 'Whitespace';
-  row.me_status = status;
+  row.coverage_status = status;
   row.is_customer = customer && status !== 'Lapsed' ? pick(['Y', 'Y', 'Y', 'Yes', 'yes', 'y']) : pick(['N', 'N', 'N', 'No', '']);
   if (!customer) {
-    for (const k of ['ad_product_count', 'me_product_count', 'total_products']) row[k] = '0';
+    for (const k of ['identity_product_count', 'it_ops_product_count', 'total_products']) row[k] = '0';
     return row;
   }
   const idKeys = Object.keys(ID_PRODUCTS);
   const opsKeys = Object.keys(OPS_PRODUCTS);
-  let ad = [];
-  let me = [];
-  if (status === 'AD + ME' || status === 'AD only' || (status === 'Lapsed' && chance(0.6))) ad = shuffle(idKeys).slice(0, int(1, 3));
-  if (status === 'AD + ME' || status === 'ME only' || (status === 'Lapsed' && ad.length === 0)) me = shuffle(opsKeys).slice(0, int(1, 4));
-  row.ad_products = ad.length ? messyProducts(ID_PRODUCTS, ad) : pick(['', '', '-']);
-  row.me_products = me.length ? messyProducts(OPS_PRODUCTS, me) : pick(['', '', '-']);
-  row.ad_product_count = String(ad.length);
-  row.me_product_count = String(me.length);
-  row.total_products = String(ad.length + me.length);
+  let identity = [];
+  let itOps = [];
+  if (status === 'Both' || status === 'Identity only' || (status === 'Lapsed' && chance(0.6))) identity = shuffle(idKeys).slice(0, int(1, 3));
+  if (status === 'Both' || status === 'IT ops only' || (status === 'Lapsed' && identity.length === 0)) itOps = shuffle(opsKeys).slice(0, int(1, 4));
+  row.identity_products = identity.length ? messyProducts(ID_PRODUCTS, identity) : pick(['', '', '-']);
+  row.it_ops_products = itOps.length ? messyProducts(OPS_PRODUCTS, itOps) : pick(['', '', '-']);
+  row.identity_product_count = String(identity.length);
+  row.it_ops_product_count = String(itOps.length);
+  row.total_products = String(identity.length + itOps.length);
 
   if (status === 'Lapsed') {
     const end = addDays(SNAPSHOT, -int(30, 600));
     row.latest_expiry = chance(0.7) ? iso(end) : '';
     row.earliest_expiry = row.latest_expiry ? iso(addDays(end, -int(0, 200))) : '';
     if (chance(0.6)) {
-      const lost = [...ad.map((k) => ID_PRODUCTS[k]), ...me.map((k) => OPS_PRODUCTS[k])].slice(0, 2);
+      const lost = [...identity.map((k) => ID_PRODUCTS[k]), ...itOps.map((k) => OPS_PRODUCTS[k])].slice(0, 2);
       row.expired_products = lost.join(', ');
       row.expired_product_dates = lost.map((p) => `${p} expired ${iso(end)}`).join('; ');
     }
@@ -269,10 +267,10 @@ function fillCommercial(row, status, { expired = false } = {}) {
     else if (r < 0.13) { row.earliest_expiry = `${pick(['Mar', 'Sep', 'Dec'])} ${int(2027, 2028)}`; row.latest_expiry = ''; }
     else {
       row.earliest_expiry = iso(first);
-      row.latest_expiry = ad.length + me.length > 1 ? iso(addDays(first, int(0, 500))) : iso(first);
+      row.latest_expiry = identity.length + itOps.length > 1 ? iso(addDays(first, int(0, 500))) : iso(first);
     }
     if (expired) {
-      const all = [...ad.map((k) => [k, ID_PRODUCTS[k]]), ...me.map((k) => [k, OPS_PRODUCTS[k]])];
+      const all = [...identity.map((k) => [k, ID_PRODUCTS[k]]), ...itOps.map((k) => [k, OPS_PRODUCTS[k]])];
       const [k, full] = pick(all);
       const when = iso(addDays(SNAPSHOT, -int(15, 400)));
       row.expired_products = chance(0.4) ? k : full; // abbreviations get expanded here too
@@ -323,7 +321,7 @@ icbs.forEach((icb, i) => {
     const p = placed(() => pointIn(icb.feature));
     england.push({
       icb,
-      status: weighted([['Whitespace', 45], ['AD + ME', 17], ['AD only', 16], ['ME only', 14], ['Lapsed', 4]]),
+      status: weighted([['Whitespace', 45], ['Both', 17], ['Identity only', 16], ['IT ops only', 14], ['Lapsed', 4]]),
       expired: false,
       row: baseRow({
         ods_code: `DEMO-T${pad(england.length + 1, 3)}`,
@@ -347,15 +345,15 @@ icbs.forEach((icb, i) => {
 // Each spec forces a situation a rule must handle; the rest are random.
 const GROUP_SPECS = [
   { status: 'MERGER IN PROCESS', members: ['Whitespace', 'Whitespace', 'Whitespace'] }, // rule 2, "no customers yet"
-  { status: 'GROUP LIVE', members: ['AD + ME', 'Whitespace'] }, // rules 3 and 2
-  { status: 'GROUP — PHASED', members: ['Lapsed', 'Whitespace', 'ME only'] }, // rule 1 beats rule 2 and 3
-  { status: 'GROUP LIVE — NEW', members: ['AD only', 'ME only'], expiredIndex: 0 }, // current customer with expired product: rule 1 beats 3
-  { status: 'COMPLETE', members: ['AD + ME', 'AD only'] }, // rule 4
+  { status: 'GROUP LIVE', members: ['Both', 'Whitespace'] }, // rules 3 and 2
+  { status: 'GROUP — PHASED', members: ['Lapsed', 'Whitespace', 'IT ops only'] }, // rule 1 beats rule 2 and 3
+  { status: 'GROUP LIVE — NEW', members: ['Identity only', 'IT ops only'], expiredIndex: 0 }, // current customer with expired product: rule 1 beats 3
+  { status: 'COMPLETE', members: ['Both', 'Identity only'] }, // rule 4
   { status: 'NEW ENTITY', members: ['Whitespace', 'Whitespace'] }, // rule 5
-  { status: 'TRANSFER COMPLETE', members: ['ME only', 'Whitespace'] }, // rules 4 and 5
-  { status: 'DE-ESCALATED', members: ['AD + ME', 'Whitespace'] }, // rule 6 for a customer and a non-customer
-  { status: 'WATCH', members: ['Whitespace', 'AD only'] }, // rule 6
-  { status: 'On hold', members: ['ME only', 'Whitespace', 'Whitespace'] }, // rule 6 via "ON HOLD"
+  { status: 'TRANSFER COMPLETE', members: ['IT ops only', 'Whitespace'] }, // rules 4 and 5
+  { status: 'DE-ESCALATED', members: ['Both', 'Whitespace'] }, // rule 6 for a customer and a non-customer
+  { status: 'WATCH', members: ['Whitespace', 'Identity only'] }, // rule 6
+  { status: 'On hold', members: ['IT ops only', 'Whitespace', 'Whitespace'] }, // rule 6 via "ON HOLD"
 ];
 const RANDOM_STATUSES = ['GROUP LIVE', 'MERGER IN PROCESS', 'COMPLETE', 'PAUSED', 'GROUP — DE-ESCALATED', 'GROUP LIVE'];
 for (let i = 0; i < 6; i++) GROUP_SPECS.push({ status: RANDOM_STATUSES[i], members: Array(int(2, 4)).fill(null) });
@@ -374,23 +372,23 @@ for (const spec of GROUP_SPECS) {
 }
 
 // Current customers with one expired product, outside mergers (rule 1, current customer case).
-for (const t of shuffle(england.filter((x) => !inGroup.has(x) && ['AD + ME', 'AD only', 'ME only'].includes(x.status))).slice(0, 14)) t.expired = true;
+for (const t of shuffle(england.filter((x) => !inGroup.has(x) && ['Both', 'Identity only', 'IT ops only'].includes(x.status))).slice(0, 14)) t.expired = true;
 
 for (const t of england) fillCommercial(t.row, t.status, { expired: t.expired });
 
 // ---------- deliberate mess in the England file ----------
 const notGrouped = shuffle(england.filter((t) => !inGroup.has(t)));
-// me_status left blank or written wrongly: the app derives it from the products.
-for (const t of notGrouped.slice(0, 4)) t.row.me_status = '';
-notGrouped[4].row.me_status = 'ad+me';
-notGrouped[5].row.me_status = 'Prospect';
+// coverage_status left blank or written wrongly: the app derives it from the products.
+for (const t of notGrouped.slice(0, 4)) t.row.coverage_status = '';
+notGrouped[4].row.coverage_status = 'identity+it ops';
+notGrouped[5].row.coverage_status = 'Prospect';
 // Product counts disagree with the lists (counts blank).
-for (const t of notGrouped.slice(6, 9)) { t.row.ad_product_count = ''; t.row.me_product_count = ''; }
+for (const t of notGrouped.slice(6, 9)) { t.row.identity_product_count = ''; t.row.it_ops_product_count = ''; }
 // A product name that is not in the abbreviation table: shown as written.
-const legacyRow = england.find((t) => t.status === 'ME only' && !t.expired);
-legacyRow.row.me_products += ', Legacy Toolkit';
-// is_customer contradicts me_status (check-data flags this; the app goes by me_status).
-const contra = england.find((t) => t.status === 'AD only' && !inGroup.has(t));
+const legacyRow = england.find((t) => t.status === 'IT ops only' && !t.expired);
+legacyRow.row.it_ops_products += ', Legacy Toolkit';
+// is_customer contradicts coverage_status (check-data flags this; the app goes by coverage_status).
+const contra = england.find((t) => t.status === 'Identity only' && !inGroup.has(t));
 contra.row.is_customer = 'N';
 // Missing ODS code: the app makes one up from the name.
 notGrouped[10].row.ods_code = '';
@@ -441,7 +439,7 @@ function devolved(nation, areas, count, makeName, typeOf) {
     const row = baseRow({ ods_code: code, official_name: name, trust_type: typeOf(name), nation, nhs_region: region,
       ceremonial_county: area, icb_code: chance(0.7) ? code : '', icb_name: name, hq_postcode: postcode(),
       lat: String(lat), lng: String(lng), coord_precision: 'invented' });
-    const status = weighted([['Whitespace', 50], ['AD + ME', 15], ['AD only', 15], ['ME only', 15], ['Lapsed', 5]]);
+    const status = weighted([['Whitespace', 50], ['Both', 15], ['Identity only', 15], ['IT ops only', 15], ['Lapsed', 5]]);
     out.push(fillCommercial(row, status, { expired: status !== 'Whitespace' && status !== 'Lapsed' && chance(0.2) }));
   }
   return out;
@@ -453,9 +451,9 @@ const walesRows = devolved('Wales', WALES_AREAS, 11,
 walesRows[1].nation = 'NHS Wales';
 walesRows[2].nation = '';
 // Make sure Wales has a current customer with an expired product (rule 1).
-const wExp = walesRows.find((r) => ['AD + ME', 'AD only', 'ME only'].includes(r.me_status));
+const wExp = walesRows.find((r) => ['Both', 'Identity only', 'IT ops only'].includes(r.coverage_status));
 if (wExp && !wExp.expired_products) {
-  const first = (wExp.ad_products || wExp.me_products).split(',')[0].trim();
+  const first = (wExp.identity_products || wExp.it_ops_products).split(',')[0].trim();
   wExp.expired_products = first;
   wExp.expired_product_dates = `${first} expired 2026-04-30`;
 }
@@ -473,24 +471,24 @@ function nonTrust(fields, status, opts) {
   const row = baseRow({ ...fields, nation: 'England', nhs_region: icb.region, icb_name: fields.icb_name ?? icb.name,
     icb_code: fields.icb_code ?? icb.code, hq_postcode: postcode(), lat: String(p.lat), lng: String(p.lng), coord_precision: fields.coord_precision ?? 'invented' });
   delete row.icb; delete row.at;
-  fillCommercial(row, status === 'Customer' ? 'AD only' : status, opts);
-  if (status === 'Customer') { row.me_status = 'Customer'; row.ad_products = ''; row.ad_product_count = '0'; row.total_products = '0'; }
+  fillCommercial(row, status === 'Customer' ? 'Identity only' : status, opts);
+  if (status === 'Customer') { row.coverage_status = 'Customer'; row.identity_products = ''; row.identity_product_count = '0'; row.total_products = '0'; }
   row.is_customer = 'Y';
   nt.push(row);
   return { row, p };
 }
 const [i1, i2, i3, i4, i5, i6] = shuffle(icbs);
-nonTrust({ ods_code: 'DEMO-N01', official_name: i1.name, org_type: 'ICB', icb: i1, icb_code: i1.ons }, 'AD only'); // ONS code, resolved by name
-nonTrust({ ods_code: 'DEMO-N02', official_name: i2.name, org_type: 'ICB', icb: i2 }, 'ME only');
-nonTrust({ ods_code: 'DEMO-N03', official_name: i3.name, org_type: 'ICB', icb: i3, mapping_note: 'Shortened name used in the contract.' }, 'AD + ME');
+nonTrust({ ods_code: 'DEMO-N01', official_name: i1.name, org_type: 'ICB', icb: i1, icb_code: i1.ons }, 'Identity only'); // ONS code, resolved by name
+nonTrust({ ods_code: 'DEMO-N02', official_name: i2.name, org_type: 'ICB', icb: i2 }, 'IT ops only');
+nonTrust({ ods_code: 'DEMO-N03', official_name: i3.name, org_type: 'ICB', icb: i3, mapping_note: 'Shortened name used in the contract.' }, 'Both');
 const ccg = nonTrust({ ods_code: 'DEMO-N04', official_name: `NHS ${place()} Clinical Commissioning Group`, org_type: 'Former CCG', icb: i4 }, 'Customer');
 nonTrust({ ods_code: 'DEMO-N05', official_name: `NHS ${place()} Clinical Commissioning Group`, org_type: 'Former CCG', icb: i4, at: ccg.p }, 'Whitespace'); // same pin as N04
-nonTrust({ ods_code: 'DEMO-N06', official_name: `NHS ${place()} Integrated Care Board`, org_type: 'Former ICB', icb: i5 }, 'AD only');
-nonTrust({ ods_code: 'DEMO-N07', official_name: `NHS ${place()} Place Partnership`, org_type: 'Sub-ICB reference', icb: i5 }, 'ME only');
-nonTrust({ ods_code: 'DEMO-N08', official_name: `${place()} Commissioning Support Unit`, org_type: 'CSU', icb: i6 }, 'AD + ME', { expired: true }); // rule 1
+nonTrust({ ods_code: 'DEMO-N06', official_name: `NHS ${place()} Integrated Care Board`, org_type: 'Former ICB', icb: i5 }, 'Identity only');
+nonTrust({ ods_code: 'DEMO-N07', official_name: `NHS ${place()} Place Partnership`, org_type: 'Sub-ICB reference', icb: i5 }, 'IT ops only');
+nonTrust({ ods_code: 'DEMO-N08', official_name: `${place()} Commissioning Support Unit`, org_type: 'CSU', icb: i6 }, 'Both', { expired: true }); // rule 1
 nonTrust({ ods_code: 'DEMO-N09', official_name: `NHS ${place()} Health and Care Board`, org_type: 'ICB', icb: i6, icb_code: i6.ons,
-  icb_name: i6.name.toUpperCase().replace(/ /g, '  '), coord_precision: 'approx_postcode_district_centroid' }, 'AD only'); // case and spacing differ
-nonTrust({ ods_code: england[7].row.ods_code, official_name: england[7].row.official_name, org_type: 'ICB', icb: england[7].icb }, 'AD only'); // duplicate of a trust: skipped
+  icb_name: i6.name.toUpperCase().replace(/ /g, '  '), coord_precision: 'approx_postcode_district_centroid' }, 'Identity only'); // case and spacing differ
+nonTrust({ ods_code: england[7].row.ods_code, official_name: england[7].row.official_name, org_type: 'ICB', icb: england[7].icb }, 'Identity only'); // duplicate of a trust: skipped
 
 // ---------- merger spreadsheet rows ----------
 const SIGNALS = ['Shared CEO', 'Provider collab', 'Regulator review', 'Budget pressure', 'Board papers', 'ICB plan', 'Shared IT'];
@@ -546,7 +544,7 @@ function writeCsv(file, rows, { bom = false, crlf = false, header = COLUMNS, hea
 
 fs.mkdirSync(SAMPLE, { recursive: true });
 // England: byte-order mark, Windows line endings, headers in odd case and spacing, blank lines.
-const englandHeader = COLUMNS.map((c) => (c === 'official_name' ? ' Official_Name' : c === 'me_status' ? 'ME_STATUS ' : c));
+const englandHeader = COLUMNS.map((c) => (c === 'official_name' ? ' Official_Name' : c === 'coverage_status' ? 'COVERAGE_STATUS ' : c));
 writeCsv(path.join(SAMPLE, 'trust_app_data.csv'), englandRows, { bom: true, crlf: true, headerLabels: englandHeader, blankLines: [60, 61, 150] });
 writeCsv(path.join(SAMPLE, 'nhs_wales_trusts.csv'), walesRows);
 // Scotland: no nation column at all; the loader uses the file's default nation.

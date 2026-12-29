@@ -6,10 +6,10 @@ export type { Nation };
 
 export type EntityId = string;
 
-export type MeStatus =
-  | 'AD + ME'
-  | 'AD only'
-  | 'ME only'
+export type CoverageStatus =
+  | 'Both'
+  | 'Identity only'
+  | 'IT ops only'
   | 'Non-trust customer'
   | 'Whitespace'
   | 'Lapsed';
@@ -17,11 +17,11 @@ export type MeStatus =
 export type CustomerFilterMode =
   | 'all'
   | 'customers'
-  | 'ad_any' // any AD product (AD + ME or AD only)
-  | 'me_any' // any ME product (AD + ME or ME only)
-  | 'ad_only' // AD without ME
-  | 'me_only' // ME without AD
-  | 'both' // AD and ME
+  | 'identity_any' // any identity product (Both or Identity only)
+  | 'it_ops_any' // any IT operations product (Both or IT ops only)
+  | 'identity_only' // identity without IT operations
+  | 'it_ops_only' // IT operations without identity
+  | 'both' // both families
   | 'whitespace'
   | 'lapsed'
   | 'has_expired';
@@ -107,12 +107,12 @@ export interface TrustRecord {
   postcode: string;
   coordPrecision: string;
   isCustomer: boolean;
-  meStatus: MeStatus;
-  adProductCount: number;
-  meProductCount: number;
+  coverageStatus: CoverageStatus;
+  identityProductCount: number;
+  itOpsProductCount: number;
   totalProducts: number;
-  adProducts: string[];
-  meProducts: string[];
+  identityProducts: string[];
+  itOpsProducts: string[];
   earliestExpiry: string;
   latestExpiry: string;
   /** Legacy free-text field — export only. */
@@ -213,8 +213,8 @@ export type Selection =
 export interface TerritoryRollup {
   totalTrusts: number;
   allCustomers: number;
-  adOnly: number;
-  meOnlyNonAd: number;
+  identityOnly: number;
+  itOpsOnly: number;
   adAndMe: number;
   whitespace: number;
   lapsed: number;

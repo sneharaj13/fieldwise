@@ -39,7 +39,7 @@ export function filterTrusts(
     }
     if (!matchesCoverageFilter(t, opts.coverage)) return false;
     if (opts.products.length > 0) {
-      const tp = [...t.adProducts, ...t.meProducts];
+      const tp = [...t.identityProducts, ...t.itOpsProducts];
       if (!opts.products.some((p) => tp.includes(p))) return false;
     }
     if (opts.trustTypes.length > 0 && !opts.trustTypes.includes(t.trustType)) {
@@ -118,8 +118,8 @@ export function icbsForRegion(
 export function uniqueProducts(trusts: TrustRecord[]): string[] {
   const s = new Set<string>();
   for (const t of trusts) {
-    for (const p of t.adProducts) s.add(p);
-    for (const p of t.meProducts) s.add(p);
+    for (const p of t.identityProducts) s.add(p);
+    for (const p of t.itOpsProducts) s.add(p);
   }
   return [...s].sort();
 }

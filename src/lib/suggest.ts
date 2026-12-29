@@ -40,11 +40,11 @@ const STAGE_FACT: Record<MergerStageKey, string> = {
  * number is the rule number, so it doubles as the sort key. Rules 2 and 3 are
  * the active working queue.
  *
- * Inputs: coverage segment (meStatus, verbatim) + merger stage + expired licences.
+ * Inputs: coverage segment (coverageStatus, verbatim) + merger stage + expired licences.
  * "Customer" here means any status except Whitespace.
  */
 export function suggest(trust: TrustRecord, stage: MergerStageKey): Suggestion {
-  const cov = trust.meStatus;
+  const cov = trust.coverageStatus;
   const cust = cov !== 'Whitespace';
   const expired = cov === 'Lapsed' || trust.expiredProducts.length > 0;
   const status = COVERAGE_STATUS_LABEL[cov];
@@ -96,21 +96,21 @@ export function suggest(trust: TrustRecord, stage: MergerStageKey): Suggestion {
     );
   if (stage === 'paused')
     return r(6, 'Wait', withStage, "No decision is due, so a visit wastes the trust's time.");
-  if (cov === 'ME only')
+  if (cov === 'IT ops only')
     return r(
       7,
       'Introduce identity products',
       withStage,
       'They know the company but have no identity product.',
     );
-  if (cov === 'AD only')
+  if (cov === 'Identity only')
     return r(
       8,
       'Introduce IT operations products',
       withStage,
       'The same gap, the other way round.',
     );
-  if (cov === 'AD + ME')
+  if (cov === 'Both')
     return r(
       9,
       'Protect and deepen',
