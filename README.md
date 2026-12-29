@@ -28,7 +28,7 @@ This tool puts all of that on one map, and answers the last question with ten fi
 You need [Node.js](https://nodejs.org) 18 or later. Nothing else.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/sneharaj13/fieldwise.git
 cd fieldwise
 npm install
 npm run dev          # opens on http://localhost:5173
