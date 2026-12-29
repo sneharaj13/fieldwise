@@ -1,40 +1,30 @@
-[![Fieldwise. Which hospital next, and what to say when you get there. On a map of England, the hospitals talk back.](docs/banner.svg)](https://sneharaj13.github.io/fieldwise/)
+<a href="https://sneharaj13.github.io/fieldwise/"><picture>
+<source media="(prefers-color-scheme: light)" srcset="docs/england-day.svg">
+<img src="docs/england-night.svg" alt="Fieldwise. Which hospital to visit next, and what to say. A map of England with a route past four trusts, each with a sign saying what to do there.">
+</picture></a>
 
-## The problem
+England has about 200 NHS trusts, the organisations that run its hospitals, and our field team visits them in person. Fieldwise is a map that tells the team where to go next and what to talk about when they get there.
 
-Our field team visits NHS trusts, the organisations that run hospitals. There are about 200 in England. One spreadsheet said who was a customer. Another said who was merging. Neither said where to go next.
+The best time to visit is during a merger, when two trusts have to agree on one way for staff to sign in, which is what we sell. But mergers were in one spreadsheet and customers were in another. Fieldwise puts them together and gives every trust one suggestion, with the reason next to it.
 
-So I put both on a map. Click a hospital and it tells you what to do there, and why.
-
-## How it decides
-
-![Four hospitals say what's going on. Merging: go and help them plan it. On hold: leave them alone. Licence ran out: win them back. Who are you: say hello.](docs/rules.svg)
-
-There are ten rules, checked in order, and the first one that fits wins. Mergers sit near the top because two trusts joining up have to agree on one system for staff to sign in. If the merger's on hold there's nothing to decide yet, so you'd only be in the way.
-
-All ten are in [docs/rules.md](docs/rules.md).
-
-## Demo
+**[Open the map](https://sneharaj13.github.io/fieldwise/)**. The trusts, customers and mergers in it are made up.
 
 <a href="https://sneharaj13.github.io/fieldwise/"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo.png">
-<img src="docs/demo.gif" alt="Clicking three hospitals on the map. The side panel says offer planning help for the first, wait for the second and win back for the third.">
+<img src="docs/demo.gif" alt="Clicking three trusts on the map. The side panel says what to do at each one.">
 </picture></a>
 
-**[Open the map](https://sneharaj13.github.io/fieldwise/)** and click around. The hospitals, customers and mergers are all made up.
+## How it decides
 
-## What it got wrong
+There are [ten rules](docs/rules.md), checked in order, and the first one that fits gives the answer. An expired licence comes first, because there's a date to talk about and someone there who already knows us. Mergers come next. If a merger is on hold, the answer is to wait.
 
-The first plan only covered merging trusts. That's about one in eight, so everyone else would have got the same answer. The two spreadsheets disagreed about who was a customer, so now one of them decides. And it was heading for scores, renewal windows and group totals until I cut it back to ten rules.
+The first version only covered mergers, which left most of the map with nothing to say. It still doesn't know about open deals, so check whether a colleague is already in touch.
 
-It still doesn't know about open deals. So it can tell you to go and say hello to someone we're already talking to.
+## Technical notes
 
-## The tech
+Fieldwise is written in React and TypeScript with Leaflet, and builds to a single HTML file that works offline. The county and NHS area outlines are inside that file, so it needs no map service or API key. The trade-off is that there are no town names.
 
-- **React, TypeScript and Leaflet**, built into one HTML file that works offline.
-- **No map service.** The county and NHS area outlines are in the file. No bill, but no town names either.
-- **Messy spreadsheets are fine.** `npm run check-data` lists any row it had to drop, and why.
-- **29 tests**, at least one for every rule.
+`npm run check-data` lists any spreadsheet row it had to drop, and why. There are 29 tests, with at least one for each rule.
 
 ```
 git clone https://github.com/sneharaj13/fieldwise.git
@@ -43,8 +33,11 @@ npm install
 npm run dev
 ```
 
-It's built around the NHS. If you want to point it at something else, start with [the data format](docs/your-own-data.md) and [how it's built](docs/how-its-built.md).
+To use your own spreadsheets, see [the data format](docs/your-own-data.md). The code is explained in [how it's built](docs/how-its-built.md).
 
----
+<br>
 
-[<img src="docs/sign.svg" width="320" alt="Made by Sneha (and some AI)">](https://github.com/sneharaj13 "Or.. Sneh-AI :p")
+<a href="https://github.com/sneharaj13" title="Or.. Sneh-AI :p"><picture>
+<source media="(prefers-color-scheme: light)" srcset="docs/sign-day.svg">
+<img width="190" src="docs/sign-night.svg" alt="Made by Sneha (and some AI)">
+</picture></a>
